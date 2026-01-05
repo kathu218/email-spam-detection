@@ -7,18 +7,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import confusion_matrix
 
-# -------------------------------------------------
-# Page Config
-# -------------------------------------------------
 st.set_page_config(
     page_title="Spam Shield | AI Email Detector",
     page_icon="🛡️",
     layout="wide"
 )
 
-# -------------------------------------------------
-# Custom CSS & Styling
-# -------------------------------------------------
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
@@ -83,9 +77,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# -------------------------------------------------
-# Model & Data Logic (Cached)
-# -------------------------------------------------
 @st.cache_resource
 def load_and_train():
     # Load
@@ -120,9 +111,7 @@ def load_and_train():
 
 model, vectorizer, data, cm = load_and_train()
 
-# -------------------------------------------------
-# Sidebar - Dashboard Stats
-# -------------------------------------------------
+
 with st.sidebar:
     st.title("📊 Dashboard")
     st.markdown("Overview of the training dataset.")
@@ -137,9 +126,6 @@ with st.sidebar:
     st.markdown("---")
     st.caption("Model: Multinomial Naive Bayes")
 
-# -------------------------------------------------
-# Main Content
-# -------------------------------------------------
 st.title("🛡️ Spam Shield")
 st.markdown("### Intelligent Email Classification System")
 st.markdown("Use the tabs below to analyze emails or view model performance.")
